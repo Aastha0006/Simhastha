@@ -1,0 +1,4 @@
+httpPort= -1  
+ frpcPort= -1 
+ frpcPortRange = "0-0" 
+ mqttPort = -1

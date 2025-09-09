@@ -1,0 +1,14 @@
+module default {
+  type Permission {
+    multi actions: str {
+      constraint one_of('create', 'read', 'update', 'delete', 'readActivity');
+    }
+    required level: str {
+      constraint one_of('all', 'owned', 'specific', 'allExceptSpecific');
+    }
+    required scopes: array<str>;
+    multi tags: Tags {
+      on target delete allow;
+    }
+  }
+}

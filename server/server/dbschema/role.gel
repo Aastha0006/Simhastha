@@ -1,0 +1,25 @@
+module default {
+  global disableAccessPolicy: bool { default := false }
+  type Role {
+    required name: str {
+      constraint min_len_value(1);
+    }
+    required active: bool {
+      default := true;
+    }
+    expiry: datetime;
+    multi auths: Auth {
+      on target delete allow;
+    }
+    multi permissions: Permission {
+      constraint exclusive;
+      on source delete delete target;
+      on target delete allow;
+    }
+    index on (.expiry);
+  }
+  function camel_case(word: str) -> str
+    using (str_lower(word[0]) ++ word[1:]);
+  function scope(type_name: str) -> str
+    using (camel_case(str_split(type_name, '::')[1]));
+}

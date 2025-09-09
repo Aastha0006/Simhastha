@@ -1,0 +1,1 @@
+delete Timetable filter .id = <uuid>$id

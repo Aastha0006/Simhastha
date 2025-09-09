@@ -1,0 +1,18 @@
+name: simhastha_prototype_server
+description: Starting point for a server Simhastha Prototype.
+version: 1.0.0
+publish_to: none
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+resolution: workspace
+dependencies:
+  astra_proto:
+    path: ../../../astra_proto
+  astra_server:
+    path: ../../../astra_server
+  grpc: ^4.0.1
+  gel: any
+  hotreloader: any
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  lint: ^2.8.0

@@ -1,0 +1,16 @@
+module default {
+  type Parking {
+    required name: str {
+      constraint min_len_value(1);
+    }
+    required location: str {
+      constraint min_len_value(1);
+    }
+    required totalSlots: int32;
+    required availableSlots: int32;
+    required occupiedSlots: int32;
+    required type: str {
+      constraint one_of('vip', 'general', 'disabled');
+    }
+  }
+}

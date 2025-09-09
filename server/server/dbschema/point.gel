@@ -1,0 +1,6 @@
+module default {
+  type Point {
+    required latitude: float64;
+    required longitude: float64;
+  }
+}

@@ -1,0 +1,16 @@
+module default {
+  type Tags {
+    required name: str {
+      constraint min_len_value(1);
+    }
+    description: str;
+    required reserved: bool {
+      default := false;
+    }
+    access policy allowReads 
+      allow select;
+    access policy allowNonReservedWrites 
+      allow insert, update, delete
+      using (.reserved = false);
+  }
+}

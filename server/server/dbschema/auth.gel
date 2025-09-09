@@ -1,0 +1,13 @@
+module default {
+  global currentAuthId: uuid;
+  type Auth {
+    required authName: str {
+      constraint min_len_value(1);
+      constraint exclusive;
+    }
+    type := (scope(.__type__.name));
+    required password: str {
+      constraint min_len_value(1);
+    }
+  }
+}

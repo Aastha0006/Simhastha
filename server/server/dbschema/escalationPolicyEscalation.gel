@@ -1,0 +1,16 @@
+module default {
+  type EscalationPolicyEscalation {
+    required delay: int32;
+    multi roles: Role {
+      on target delete allow;
+    }
+    required notifyChannels: array<str>;
+    required escalateIfAlertActive: bool;
+    multi escalateIfStatusIn: str {
+      constraint one_of('open', 'acknowledged', 'mitigated', 'closed');
+    }
+    multi notifyIfSeverityIn: str {
+      constraint one_of('critical', 'high', 'medium', 'low', 'info');
+    }
+  }
+}

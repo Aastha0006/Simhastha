@@ -1,0 +1,14 @@
+include: package:lint/strict.yaml
+
+linter:
+  rules:
+    always_use_package_imports: false
+    prefer_relative_imports: true
+
+analyzer:
+  errors:
+    depend_on_referenced_packages: ignore
+  exclude:
+    - lib/**/*.edgeql.dart
+    - lib/**/*.g.dart
+    - lib/**/*.freezed.dart

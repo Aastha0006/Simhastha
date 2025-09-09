@@ -1,0 +1,1 @@
+delete Report filter .id = <uuid>$id

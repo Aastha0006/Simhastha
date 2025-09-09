@@ -1,0 +1,1 @@
+delete ParkingArea filter .id = <uuid>$id

@@ -1,0 +1,15 @@
+module default {
+  type Timetable {
+    required event: str {
+      constraint min_len_value(1);
+    }
+    required dateTime: datetime;
+    required location: str {
+      constraint min_len_value(1);
+    }
+    required description: str {
+      constraint min_len_value(1);
+    }
+    index on (.dateTime);
+  }
+}

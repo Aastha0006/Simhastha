@@ -1,0 +1,12 @@
+module default {
+  type TicketMessage {
+    required message: str {
+      constraint min_len_value(1);
+    }
+    required user: Auth;
+    required createdAt: datetime {
+      default := datetime_of_transaction();
+    }
+    index on (.createdAt);
+  }
+}

@@ -1,0 +1,1 @@
+delete Location filter .id = <uuid>$id

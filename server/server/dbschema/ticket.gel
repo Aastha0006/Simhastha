@@ -1,0 +1,26 @@
+module default {
+  type Ticket {
+    required name: str {
+      constraint min_len_value(1);
+    }
+    required severity: str {
+      constraint one_of('critical', 'high', 'medium', 'low', 'info');
+    }
+    required status: str {
+      constraint one_of('open', 'acknowledged', 'mitigated', 'closed');
+    }
+    multi messages: TicketMessage {
+      constraint exclusive;
+      on source delete delete target;
+      on target delete allow;
+    }
+    required createdAt: datetime {
+      default := datetime_of_transaction();
+    }
+    required updatedAt: datetime {
+      rewrite insert, update using (datetime_of_transaction());
+    }
+    index on (.updatedAt);
+    index on (.createdAt);
+  }
+}

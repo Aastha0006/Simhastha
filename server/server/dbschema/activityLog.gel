@@ -1,0 +1,18 @@
+module default {
+  type ActivityLog {
+    required action: str {
+      constraint one_of('insert', 'update', 'delete');
+    }
+    required objectId: uuid;
+    activityBy: Auth {
+      default := assert_single((select Auth filter .id = global currentAuthId));
+    }
+    required activityAt: datetime {
+      default := datetime_of_transaction();
+    }
+    index on (.activityAt);
+    index on (.activityBy);
+    index on (.objectId);
+    index on (.action);
+  }
+}

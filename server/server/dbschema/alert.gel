@@ -1,0 +1,18 @@
+module default {
+  type Alert {
+    required name: str {
+      constraint min_len_value(1);
+    }
+    required active: bool;
+    required alertRule: AlertRule;
+    required severity: str {
+      constraint one_of('critical', 'high', 'medium', 'low', 'info');
+    }
+    ticket: Ticket;
+    objectId: uuid;
+    required createdAt: datetime {
+      default := datetime_of_transaction();
+    }
+    index on (.createdAt);
+  }
+}

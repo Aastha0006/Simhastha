@@ -1,0 +1,14 @@
+name: simhastha_prototype_schema
+description: Schema Pacakage for SimhasthaPrototype.
+version: 1.0.0
+publish_to: none
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+resolution: workspace
+dependencies:
+  astra_schema:
+    path: ../../../astra_schema
+  
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  lint: ^2.8.0

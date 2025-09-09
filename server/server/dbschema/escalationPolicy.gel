@@ -1,0 +1,12 @@
+module default {
+  type EscalationPolicy {
+    required name: str {
+      constraint min_len_value(1);
+    }
+    multi escalations: EscalationPolicyEscalation {
+      constraint exclusive;
+      on source delete delete target;
+      on target delete allow;
+    }
+  }
+}

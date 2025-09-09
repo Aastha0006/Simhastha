@@ -1,6 +1,5 @@
 import 'dart:io';
 
-i
 import 'package:simhastha_prototype_server/config.dart';
 
 Future<void> main(List<String> args) async {

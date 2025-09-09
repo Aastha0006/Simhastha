@@ -1,0 +1,22 @@
+module default {
+  type Location {
+    required type: str {
+      constraint one_of('medicalFacility', 'toiletFacility', 'foodFacility', 'parkingFacility', 'temples', 'accommodationFacility', 'policeStation', 'fireStation', 'helpDesk', 'othes');
+    }
+    required name: str {
+      constraint min_len_value(1);
+    }
+    required address: str {
+      constraint min_len_value(1);
+    }
+    required position: Point {
+      constraint exclusive;
+      on source delete delete target;
+    }
+    contact: str;
+    description: str;
+    incharge: str;
+    index on (.name);
+    index on (.type);
+  }
+}

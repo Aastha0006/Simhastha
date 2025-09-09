@@ -1,0 +1,38 @@
+module default {
+  type User extending Auth {
+    required name: str {
+      constraint min_len_value(1);
+    }
+    multi roles: Role {
+      on target delete allow;
+    }
+    trigger insertAccessPolicyUpdate after insert for each do (
+      with targetRoles := __new__.roles,
+      hasAccess := (for role in targetRoles union (
+        assert_exists((select detached Role filter global currentAuthId in .auths.id and any((
+          for permission in .permissions union {
+            'update' in permission.actions and contains(permission.scopes, 'role') and any({
+              'all' = permission.level,
+            })
+          }
+        )) limit 1), message := "Unauthorized"),
+      )),
+      select ((update targetRoles set { auths += __new__ }) if (global disableAccessPolicy or exists(hasAccess)) else <Role>{})
+    );
+    trigger updateAccessPolicyUpdate after update for each do (
+      with currentRoles := __new__.<auths[is Role],
+      targetRoles := __new__.roles,
+      hasAccess := (for role in (currentRoles union targetRoles) union (
+        assert_exists((select detached Role filter global currentAuthId in .auths.id and any((
+          for permission in .permissions union {
+            'update' in permission.actions and contains(permission.scopes, 'role') and any({
+              'all' = permission.level,
+            })
+          }
+        )) limit 1), message := "Unauthorized")
+      )),
+      removes := (select ((update (currentRoles except targetRoles) set { auths -= __new__ }) if (global disableAccessPolicy or exists(hasAccess)) else <Role>{})),
+      select ((update targetRoles set { auths += __new__ }) if (global disableAccessPolicy or exists(hasAccess)) else <Role>{})
+    );
+  }
+}

@@ -1,0 +1,2 @@
+using extension pgvector;
+using extension pg_trgm;

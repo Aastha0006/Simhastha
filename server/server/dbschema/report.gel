@@ -1,0 +1,22 @@
+module default {
+  type Report {
+    required reporterName: str {
+      constraint min_len_value(1);
+    }
+    required concern: str {
+      constraint one_of('lostAndFound', 'medicalEmergency', 'safetyAndSecurity', 'missingPerson', 'suspiciousActivity', 'other');
+    }
+    required photo: FileObject;
+    required description: str {
+      constraint min_len_value(1);
+    }
+    required aadharOfReporter: FileObject;
+    required createdAt: datetime {
+      default := datetime_of_transaction();
+    }
+    multi tags: Tags {
+      on target delete allow;
+    }
+    index on (.createdAt);
+  }
+}

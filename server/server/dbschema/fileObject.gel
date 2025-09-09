@@ -1,0 +1,19 @@
+module default {
+  type FileObject {
+    required name: str {
+      constraint min_len_value(1);
+    }
+    originalName: str;
+    required size: int32;
+    required mimeType: str {
+      constraint min_len_value(1);
+    }
+    required createdAt: datetime {
+      default := datetime_of_transaction();
+    }
+    required createdBy: Auth {
+      default := (select Auth filter .id = (global currentAuthId));
+    }
+    index on (.createdAt);
+  }
+}

@@ -1,0 +1,11 @@
+module default {
+  type Badges {
+    required name: str {
+      constraint min_len_value(1);
+    }
+    required engagement: int32;
+    required status: str {
+      constraint one_of('completed', 'todo');
+    }
+  }
+}

@@ -1,0 +1,19 @@
+module default {
+  type AlertNotification {
+    required name: str {
+      constraint min_len_value(1);
+    }
+    alert: Alert;
+    required user: Auth;
+    required content: str {
+      constraint min_len_value(1);
+    }
+    required read: bool;
+    required notifyChannels: array<str>;
+    required createdAt: datetime {
+      default := datetime_of_transaction();
+    }
+    index on (.createdAt);
+    index on (.read);
+  }
+}
